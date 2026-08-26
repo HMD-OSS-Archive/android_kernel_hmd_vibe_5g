@@ -1,0 +1,223 @@
+// SPDX-License-Identifier: (Licenseref-Unisoc-General-1.0 OR GPL-2.0-only)
+/*
+ * ums9620-2h10-overlay.dtsi - Unisoc platform device
+ *
+ * Copyright 2022 Unisoc(Shanghai) Technologies Co.Ltd
+ *
+ * Licensed under the Unisoc General Software License, version 1.0 (the
+ * License);
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * https://www.unisoc.com/en_us/license/UNISOC_GENERAL_LICENSE_V1.0-EN_US
+ * Software distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OF ANY KIND, either express or implied.
+ * See the Unisoc General Software License, version 1.0 for more details.
+ *
+ * Alternatively you can use and distribute this file under the terms of the
+ * GNU General Public License version 2, provided that it has to be used
+ *  (including but not limited to combining, linking) with any other file under
+ * the GNU General Public License version 2 on platforms that use Unisoc Chips.
+ */
+
+#include <dt-bindings/usb/pd.h>
+
+&bat {
+	compatible = "simple-battery";
+	status = "okay";
+	charge-full-design-microamp-hours = <4850000>;
+	charge-full-microamp-hours = <4850000>;
+	charge-term-current-microamp = <320000>;
+	constant-charge-voltage-max-microvolt = <4450000>;
+	factory-internal-resistance-micro-ohms = <70000>;
+	voltage-min-design-microvolt = <3450000>;
+
+	fast-charge-threshold-microvolt = <4250000>;
+	fullbatt-voltage = <4400000>;
+	fullbatt-current = <320000>;
+	first-fullbatt-current = <340000>;
+	fullbatt-track-end-vol = <4295000>;
+	fullbatt-track-end-cur = <130000>;
+	first-calib-voltage = <3624000>;
+	first-calib-capacity = <50>;
+
+//	ir-cv-offset-microvolt = <100000>;
+//	ir-rc-micro-ohms = <20000>;
+//	ir-us-upper-limit-microvolt = <4500000>;
+
+	ocv-capacity-celsius = <25>;
+	ocv-capacity-table-0 = <4395000 100>, <4366000 95>, <4333000 90>,
+				<4282000 85>, <4211000 80>, <4147000 75>,
+				<4084000 70>, <4024000 65>, <3967000 60>,
+				<3908000 55>, <3855000 50>, <3821000 45>,
+				<3793000 40>, <3768000 35>, <3747000 30>,
+				<3728000 25>, <3707000 20>, <3676000 15>,
+				<3646000 10>, <3624000 5>, <3400000 0>;
+	voltage-temp-table = <1070753 800>, <964692 850>, <860104 900>,
+					<759410 950>, <665039 1000>, <578163 1050>,
+					<499862 1100>, <430181 1150>, <369012 1200>,
+					<315789 1250>, <269886 1300>, <230718 1350>,
+					<197727 1400>, <169628 1450>, <145718 1500>,
+					<125416 1550>, <108000 1600>, <93667 1650>;
+	capacity-temp-table = <44 100>, <25 100>, <10 95>, <0 75>, <(-10) 60>;
+	resistance-temp-table = <44 53>, <25 100>, <10 251>, <0 350>, <(-10) 700>;
+	temp-advance-fullcap-table = <50 98>, <25 98>, <10 98>, <0 98>,
+		<(-10) 98>, <(-20) 98>;
+	charge-sdp-current-microamp = <500000 500000>;
+	charge-dcp-current-microamp = <2000000 2100000>;
+	charge-cdp-current-microamp = <1500000 1500000>;
+	charge-unknown-current-microamp = <1000000 1000000>;
+	charge-fchg-current-microamp = <4000000 2000000>;
+	charge-flash-current-microamp = <5000000 2700000>;
+
+	cap-calib-energy-density-ocv-table = <3350000 4000000>, <4150000 4350000>;
+	cap-track-energy-density-ocv-table = <3400000 3722000>;
+
+	dcp-jeita-temp-table = <950 980 0 4000000>, <1150 1180 970000 4450000>,
+		<1450 1420 2000000 4450000>, <1530 1500 1600000 4100000>;
+	sdp-jeita-temp-table = <950 980 0 4000000>, <1150 1180 500000 4450000>,
+		<1450 1420 500000 4450000>, <1530 1500 500000 4100000>;
+	cdp-jeita-temp-table = <950 980 0 4000000>, <1150 1180 970000 4450000>,
+		<1450 1420 1500000 4450000>, <1530 1500 700000 4100000>;
+	unknown-jeita-temp-table = <950 980 0 4000000>, <1150 1180 970000 4450000>,
+		<1450 1420 1000000 4450000>, <1530 1500 700000 4100000>;
+	fchg-jeita-temp-table = <950 980 0 4000000>, <1150 1180 970000 4450000>,
+		<1470 1420 4000000 4450000>, <1530 1500 2800000 4100000>;
+	flash-jeita-temp-table = <950 980 0 4000000>, <1150 1180 970000 4450000>,
+		<1450 1420 2000000 4450000>, <1530 1500 1500000 4100000>;
+	step-chg-jeita-table = <2 3200000 4088000>,
+							<2 3000000 4150000>,
+							<2 2900000 4250000>,
+							<2 2800000 4450000>;
+};
+
+&cm {
+	compatible = "charger-manager";
+	status = "okay";
+	cm-name = "battery";
+	cm-poll-mode = <2>;
+	cm-poll-interval = <15000>;
+	cm-battery-stat = <2>;
+
+	cm-fullbatt-vchkdrop-ms = <30000>;
+	cm-fullbatt-vchkdrop-volt = <60000>;
+	cm-fullbatt-capacity = <100>;
+	/*Charge pump target charge current*/
+	cm-cp-taper-current = <1000000>;
+
+	cm-chargers = "cx25890_charger";
+	cm-fuel-gauge = "sc27xx-fgu";
+
+	/* in deci centigrade */
+	cm-battery-cold = <200>;
+	cm-battery-cold-in-minus;
+	cm-battery-hot = <800>;
+	cm-battery-temp-diff = <100>;
+
+	/* Allow charging for 6hr */
+	cm-charging-max = <21600000>;
+	/* recovery charging after stop charging 45min */
+	cm-discharging-max = <2700000>;
+
+	/* the interval to feed charger watchdog */
+	cm-wdt-interval = <60>;
+
+	/* drop voltage in microVolts to allow shutdown */
+	cm-shutdown-voltage = <3100000>;
+
+	/* when 99% of the time is exceeded, it will be forced to 100% */
+	cm-tickle-time-out = <240>;
+
+	/* Add by xukai. for lava scene*/
+	cm-cap-full-advance-percent = <98>;
+
+	/* how much time to allow capacity change */
+	cm-one-cap-time = <16>;
+
+	cm-thermal-zone = "board-thmzone";
+
+	/* when the safe charging voltage is exceeded, stop charging */
+	cm-charge-voltage-max = <10800000>;
+	cm-fast-charge-voltage-max = <10800000>;
+	cm-flash-charge-voltage-max = <12000000>;
+	/* drop voltage in microVolts to restart charging */
+	cm-charge-voltage-drop = <800000>;
+	cm-fast-charge-voltage-drop = <800000>;
+	cm-flash-charge-voltage-drop = <1000000>;
+
+	/* sprd_fchg parameter */
+	sprd,support-fchg;
+	/* sprd,support-pd-pps; */
+	sprd,support-sfcp;
+	sprd,pd-fixed-max-microwatt = <18000000>;
+
+	monitored-battery-0 = <&bat>;
+	cm-capacity-track;
+	cm-keep-awake;
+
+	phys = <&ssphy>;
+	pd-extcon-enable;
+	extcon = <&pmic_typec>, <&pmic_pd>;
+	use-typec-extcon;
+};
+
+&i2c2 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	status = "okay";
+	cx25890_chg: charger@6a {
+		compatible = "cx,cx25890_chg";
+		reg = <0x6A>;
+		monitored-battery-0 = <&bat>;
+		irq-gpio = <&ap_gpio 185 GPIO_ACTIVE_LOW>;
+		use-typec-extcon;
+		vddvbus:otg-vbus {
+			regulator-name = "vddvbus";
+		};
+	};
+};
+
+&pmic_fgu {
+	monitored-battery-0 = <&bat>;
+	fgu-cap-remap-table = <1 2 3>, <2 3 2>, <98 99 2>, <99 100 3>;
+	sprd,calib-resistance-micro-ohms = <4900>;
+	sprd,comp-resistance-mohm = <11>;
+
+	fgu-capacity-track;
+	phys = <&ssphy>;
+
+	sprd,relax-counter-threshold = <580>;
+	sprd,relax-current-threshold = <30>;
+	sprd,capacity-sleep-calibration;
+
+	sprd,capacity-boot-calibration;
+	use-typec-extcon;
+	extcon = <&pmic_typec>;
+};
+
+&pmic_fchg {
+	status = "okay";
+	sprd,input-voltage-microvolt = <5000000>;
+
+	/* External device current compensation code value during sfcp handshaking */
+	sprd,ext-dev-comp-cur-code = <0>;
+};
+
+&pmic_pd {
+	status = "okay";
+	vbus-supply = <&vddvbus>;
+	use-pdhub-c2c;
+	sprd,syscon-aon-apb = <&aon_apb_regs>;
+	usb_con: connector {
+		compatible = "usb-c-connector";
+		label = "USB-C";
+		power-role = "dual";
+		try-power-role = "sink";
+		source-pdos = <PDO_FIXED(5000, 400, PDO_FIXED_USB_COMM |
+			       PDO_FIXED_DUAL_ROLE | PDO_FIXED_DATA_SWAP)>;
+		sink-pdos = <PDO_FIXED(5000, 3000, PDO_FIXED_USB_COMM |
+			     PDO_FIXED_DUAL_ROLE | PDO_FIXED_DATA_SWAP)
+			     PDO_PPS_APDO(3300, 11000, 3000)>;
+		op-sink-microwatt = <10000000>;
+	};
+};
